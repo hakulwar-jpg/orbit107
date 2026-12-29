@@ -11,7 +11,7 @@ function menu(title,msg,buttons){
 function again(hard){s=initial();s.hard=hard;stack=[];flash=-1;render();window.scrollTo(0,0)}
 function change(i){
  if(modal.open)return;
- let prev=JSON.parse(JSON.stringify(s));if(act(s,i)){stack.push(prev);flash=choices(s)[i][4];since=performance.now();render()}
+ let prev=JSON.parse(JSON.stringify(s));if(act(s,i)){window.orbitTrack?.('week',s.day);stack.push(prev);flash=choices(s)[i][4];since=performance.now();render()}
 }
 function finish(){
  let won=s.status==='win',k=s.hard?'hard':'normal';
@@ -20,7 +20,7 @@ function finish(){
  menu(title,msg,[['Ещё раз',()=>again(s.hard)],[s.hard?'Обычный режим':'Суровый режим',()=>again(!s.hard)],['К играм',()=>location.assign('../games/')]])
 }
 function endDay(){
- night(s);stack=[];flash=-1;
+ let before=s.day;night(s);window.orbitTrack?.('week',before,['win','live'].includes(s.status)?'pass':'fail');stack=[];flash=-1;
  if(s.status==='win'){let k=s.hard?'hard':'normal';stats[k]=Math.max(s.p,stats[k]||0);best=Math.max(s.p,best)}
  render();window.scrollTo({top:0,behavior:'smooth'});if(s.status!=='live')finish()
 }

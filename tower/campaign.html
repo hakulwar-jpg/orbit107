@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Последний этаж · 30 дней в затопленном городе</title>
+<meta name="description" content="Строй этажи, отправляйся за припасами и продержись 30 дней. Четыре финала. Пошаговая игра на выживание.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e5f1f8;background:radial-gradient(ellipse at 30% 45%,#193049,#091120 70%);font:16px/1.45 'Segoe UI',sans-serif;min-height:100vh}
+button,a{color:inherit;text-decoration:none;cursor:pointer;font:inherit;border:0;touch-action:manipulation}
+button,.back{border-radius:11px;background:#1a2c41;padding:10px 15px;font-weight:600}
+button:disabled{opacity:.42;cursor:default}button:enabled:hover,.back:hover{filter:brightness(1.19)}
+.shell{width:min(1220px,94%);margin:auto}nav,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{padding:18px 0;font-size:14px}nav .back{margin-right:auto}.brand{letter-spacing:2px;color:#99b2ca;font-size:12px}
+main{display:grid;grid-template-columns:1.28fr 1fr;gap:22px;padding-bottom:24px}
+.figure,.desk,dialog{border:1px solid #b0ccdb24;border-radius:22px;overflow:hidden;background:#0e1b30}
+.figure{position:relative;align-self:start}.art{position:relative}canvas{display:block;width:100%;image-rendering:pixelated}
+.flag{position:absolute;top:15px;left:15px;display:grid;gap:2px;padding:8px 14px;border:1px solid #f1e4fd24;border-radius:12px;background:#081829b8;color:#f4d296;font-weight:700}
+.weather{color:#c4dbed;font-size:13px;font-weight:500}.caption{position:absolute;bottom:4%;left:5%}h1{font-size:clamp(30px,4vw,60px);line-height:1;letter-spacing:-.05em;margin:0;text-shadow:0 3px 15px #101824}
+.brief{padding:18px 5% 21px}.segments{display:flex;gap:5px;margin:12px 0}.segments i{height:6px;flex:1;background:#344359;border-radius:10px}.segments .on{background:#75e0d1;box-shadow:0 0 12px #63d1cd55}
+p{margin:8px 0;color:#c5d5e6}small{font-size:12px;color:#a6bad1}.desk{padding:20px;align-self:start}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.stats div{padding:7px 10px;background:#172b42;border-radius:11px}.stats strong{font-size:23px;display:block;color:#ffdd9b}
+h2{font-size:20px;letter-spacing:-.025em;margin:15px 0}.rows{display:grid;gap:6px}.rows button{display:flex;align-items:center;text-align:left;gap:12px;padding:9px 13px;width:100%;background:#172a40;border:1px solid #b0ccdb14}
+.rows button b{display:block;color:#dcebf7;font-size:15px}.rows button i{display:grid;place-items:center;min-width:36px;height:36px;background:#283f54;border-radius:10px;color:#8ce4d9;font-style:normal;font-size:21px}
+.rows span{line-height:1.22}.rows button em{font-size:19px;margin-left:auto;font-style:normal;color:#85e6d9}.rows button:first-child{border-color:#54cabc73}
+#count{font-size:13px;color:#85e6d9}.night{font-size:14px;color:#aabed2;margin:13px 0}.night.danger{color:#ff938e}
+.primary{background:#ffcf80;color:#142031;flex:1}.note{font-size:14px;color:#88e3d3;min-height:21px;margin:10px 0 0}
+dialog{max-width:min(440px,93vw);max-height:90dvh;overflow:auto;color:inherit;padding:24px}dialog::backdrop{background:#020a17c9;backdrop-filter:blur(4px)}dialog button{margin:6px 5px 0 0}dialog h2{margin-top:0;font-size:25px}dialog p{white-space:pre-line}
+@media(max-width:850px){.shell{width:min(540px,95%)}main{grid-template-columns:1fr;gap:10px}nav{padding:10px 0;font-size:13px}.brand{display:none}.art{height:min(70vw,332px)}canvas{height:100%;object-fit:cover;object-position:50% 46%}.brief{padding:10px 15px;font-size:14px}.desk{padding:12px}.segments{margin:6px 0}h2{margin:10px 0;font-size:18px}.flag{top:8px;left:8px;font-size:13px;padding:5px 9px}.stats div{padding:6px 8px}.stats strong{font-size:19px}.rows button{padding:7px 10px}.rows button b{font-size:14px}.actions{position:relative;background:#0d192e;padding:5px 0}.figure,.desk{border-radius:16px}.desk{overflow:visible}.caption{bottom:6%}.art:after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0b182fb0);pointer-events:none}.caption{z-index:1}.night{margin:8px 0}}
+#best{white-space:pre-line;font-size:14px;color:#90e6d8}#floors{font-size:14px;color:#ffcf80;white-space:pre-wrap}#jobs button[data-job="5"]{background:#1b3c4c}#entry{font-size:15px}#count{font-size:12px}
+@media(max-width:850px){.art{height:min(57vw,270px)}.brief{padding:9px 13px}#best,#entry,#floors{font-size:13px}.rows button{padding:5px 8px}nav button,nav .back,.actions button{padding:9px 10px}.actions{position:relative;font-size:14px}.desk{overflow:visible}.stats small{font-size:11px}}
+</style><link rel="canonical" href="https://hakulwar-jpg.github.io/orbit107/tower/campaign.html"><link rel="alternate" type="application/rss+xml" href="https://hakulwar-jpg.github.io/orbit107/feed.xml" title="Журнал Орбиты 107"><meta property="og:title" content="Последний этаж · 30 дней в затопленном городе"><meta property="og:url" content="https://hakulwar-jpg.github.io/orbit107/tower/campaign.html"><meta property="og:image" content="https://hakulwar-jpg.github.io/orbit107/games/tower.jpg"></head>
+<body><div class="shell">
+<nav><a class="back" href="./">← 7 ночей</a><b class="brand">ОРБИТА 107</b><button id="info">Как играть</button><button id="reset">Заново</button></nav>
+<main><section class="figure"><div class="art"><canvas id="city" aria-label="Убежище в затопленном городе"></canvas><div class="flag"><span id="day"></span><span class="weather" id="weather"></span></div><div class="caption"><h1>Последний этаж</h1></div></div>
+<div class="brief"><div class="line"><b>Сигнал спасателям</b><b id="signal"></b></div><div class="segments" id="bars"></div><div id="floors"></div><p id="entry"></p><small id="best"></small></div></section>
+<section class="desk"><div class="stats" id="stock"></div><div class="line"><h2>План смены</h2><b id="count"></b></div><div class="rows" id="jobs"></div>
+<div class="note" role="status" id="note"></div><div id="cost" class="night"></div>
+<div class="actions"><button id="undo">Отменить</button><button id="sleep" class="primary">Пережить ночь →</button></div></section></main>
+<dialog id="modal"></dialog></div><script src="../stats.js"></script><script src="voyage.js"></script><script src="scene.js"></script><script src="campaign.js"></script></body></html>
+

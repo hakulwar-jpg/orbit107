@@ -43,20 +43,21 @@ dialog{background:#162840;border:1px solid #536a85;color:#e3efff;border-radius:2
 dialog p{margin:13px 0 24px;color:#c7d7ec}dialog button{background:#82efcc;color:#102334;border-radius:12px;padding:10px 16px;font-weight:600}dialog button:hover{color:#132740}dialog::backdrop{background:#040919b8}
 @media(max-width:900px){.titlebar p{display:none}.info{padding:16px}.control{padding:10px 12px;font-size:14px}.sub{font-size:13px}.info p{min-height:4.3em;font-size:15px}.daily{gap:12px}#moon{width:70px}}
 @media(max-width:720px){header,section,footer{width:92%;max-width:530px}header{height:68px}.brand{font-size:13px;letter-spacing:2px;gap:5px}.brand img{width:34px}nav{gap:8px;font-size:13px}nav a:first-child{display:none}.grid{grid-template-columns:1fr;gap:16px}.card{border-radius:19px}.info{padding:17px 18px}.info p{min-height:0;margin:8px 0 15px}.pic{aspect-ratio:1.92}.tag{font-size:12px;top:10px;left:10px}.daily{margin:16px 0;flex-wrap:wrap;padding:16px}.daily article{flex:1 0 62%}.daily a{width:100%;text-align:center}.daily p{font-size:14px}.titlebar{margin:24px 0 18px}.stamp{gap:5px}h3{font-size:21px}footer{font-size:12px}.daily small{letter-spacing:1.1px}.control{gap:8px}.info .row{gap:5px}}
-</style></head>
+</style><link rel="canonical" href="https://hakulwar-jpg.github.io/orbit107/games/"><link rel="alternate" type="application/rss+xml" href="https://hakulwar-jpg.github.io/orbit107/feed.xml" title="Журнал Орбиты 107"><meta property="og:title" content="Орбита 107 · Игры в браузере"><meta property="og:url" content="https://hakulwar-jpg.github.io/orbit107/games/"></head>
 <body><canvas id="stars"></canvas>
 <header><div class="brand"><img src="orbita.svg" width="46" alt="">ОРБИТА 107</div><nav><a href="#daily">Экспедиция дня</a><button id="about">О студии</button></nav></header>
 <section><div class="titlebar"><h1>Во что сыграем?</h1><p>Бесплатно в браузере · Без регистрации</p></div>
 <div class="grid">
 <a class="card" href="../?campaign=1" aria-label="Играть в Планету на ладони"><div class="pic"><img src="planet.jpg" alt="Маленькая планета из светящихся шестиугольников"><span class="tag">Головоломка</span></div>
 <div class="info"><h2>Планета на ладони</h2><p>Поверни островки, чтобы провести свет от ядра. С каждой новой связью на планете вырастает лес.</p><div class="row"><div class="sub"><span id="ps" class="stamp">48 уровней</span></div><b class="control" id="pc">Играть</b></div></div></a>
-<a class="card" href="../tower/" aria-label="Играть в Последний этаж"><div class="pic"><canvas id="tower"></canvas><span class="tag">Выживание · 0.1</span></div>
+<a class="card" href="../tower/" aria-label="Играть в Последний этаж"><div class="pic"><canvas id="tower"></canvas><span class="tag">Выживание · 0.2</span></div>
 <div class="info"><h2>Последний этаж</h2><p>Вода поднимается. Распредели припасы, передай шесть сигналов и продержись до прибытия катера.</p><div class="row"><div class="sub"><span id="ts" class="stamp">7 ночей · 2 режима</span></div><b class="control" id="tc">Играть</b></div></div></a>
 </div>
-<div class="daily" id="daily"><svg id="moon" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="l" x2="1" y2="1"><stop stop-color="#fff5c3"/><stop offset=".44" stop-color="#f8a374"/><stop offset="1" stop-color="#af4b84"/></linearGradient></defs><g transform="rotate(-27 50 45)"><ellipse cx="50" cy="45" rx="49" ry="15" fill="none" stroke="#fdc99e" stroke-width="2"/><circle cx="50" cy="45" r="32" fill="url(#l)"/><path d="M25 25Q45 32 77 30M19 48Q40 52 81 44M29 66Q54 69 75 58" stroke="#763c7b" opacity=".23" stroke-width="5" fill="none"/><path d="M1 45a49 15 0 0 0 98 0" fill="none" stroke="#ffedd1" stroke-width="3"/><circle cx="93" cy="37" r="4" fill="#ffffdd"/></g></svg>
+<div class="daily" style="background:linear-gradient(120deg,#193a4c,#132039);margin-bottom:14px"><article><small>Последний этаж · Новая кампания</small><h3>Тридцать дней над водой</h3><p>Построй три этажа и выведи команду к одному из четырёх финалов.</p></article><a id="month" href="../tower/campaign.html">Начать кампанию →</a></div>
+<div class="daily" id="daily" style="margin-top:0"><svg id="moon" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="l" x2="1" y2="1"><stop stop-color="#fff5c3"/><stop offset=".44" stop-color="#f8a374"/><stop offset="1" stop-color="#af4b84"/></linearGradient></defs><g transform="rotate(-27 50 45)"><ellipse cx="50" cy="45" rx="49" ry="15" fill="none" stroke="#fdc99e" stroke-width="2"/><circle cx="50" cy="45" r="32" fill="url(#l)"/><path d="M25 25Q45 32 77 30M19 48Q40 52 81 44M29 66Q54 69 75 58" stroke="#763c7b" opacity=".23" stroke-width="5" fill="none"/><path d="M1 45a49 15 0 0 0 98 0" fill="none" stroke="#ffedd1" stroke-width="3"/><circle cx="93" cy="37" r="4" fill="#ffffdd"/></g></svg>
 <article><small>Планета на ладони · Экспедиция дня</small><h3 id="titleDay">Море света</h3><p id="desc">Три новые головоломки каждый день.</p></article><a href="../?daily=1">В экспедицию &nbsp; →</a></div>
 </section>
-<footer><span>© Орбита 107</span><button id="data">Где хранятся сохранения?</button></footer>
+<div style="display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:15px;color:#87edd3;margin:16px"><a href="../journal/">Журнал и советы</a><a href="stats.html">Мои партии</a></div><footer><span>© Орбита 107</span><button id="data">Где хранятся сохранения?</button></footer>
 <dialog id="modal"><h3></h3><p></p><button>Понятно</button></dialog>
 <script src="../tower/scene.js"></script><script>
 const $=id=>document.getElementById(id);
@@ -68,6 +69,7 @@ draw();window.onresize=draw;
 city($('tower'),()=>({day:3,sig:3,e:4,people:6,motor:true,garden:true,flash:-1}));
 function update(){
  try{
+ let m=JSON.parse(localStorage.getItem('orbit107-month-v2'));if(m?.s?.status==='live')$('month').textContent='Продолжить · День '+m.s.day+' →';
  let p=JSON.parse(localStorage.getItem('orbit107-v1')),t=JSON.parse(localStorage.getItem('orbita-tower-v1'));
  if(p){let count=Object.keys(p.scores||{}).filter(x=>/^l\d+$/.test(x)).length;
  $('ps').textContent='Пройдено '+count+' из 48';$('pc').textContent=count||p.campaign?.moves||p.run?.moves?'Продолжить':'Играть'}

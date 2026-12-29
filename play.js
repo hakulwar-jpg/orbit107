@@ -140,10 +140,10 @@ function win(){
 let lastAd=0;
 function move(t,turn=1){
  if(!ready||!t?.r||ad||paused||modal.open||lit===tiles.length)return;
- let prev=lit;t.m=rot(t.m,(turn+6)%6);t.stamp=performance.now();t.turn=turn;hint=null;
+ window.orbitTrack?.(stage?'daily':'planet',stage||level);let prev=lit;t.m=rot(t.m,(turn+6)%6);t.stamp=performance.now();t.turn=turn;hint=null;
  if(turn===1){historyList.push(t);moves++}else moves--;
  update();storeRun();ping(lit>prev?540:310);
- if(lit===tiles.length){save.scores[key()]=Math.min(save.scores[key()]||Infinity,moves);persist();update();setTimeout(win,480)}
+ if(lit===tiles.length){window.orbitTrack?.(stage?'daily':'planet',stage||level,'pass');save.scores[key()]=Math.min(save.scores[key()]||Infinity,moves);persist();update();setTimeout(win,480)}
 }
 field.onpointerdown=e=>{
  if(e.button)return;

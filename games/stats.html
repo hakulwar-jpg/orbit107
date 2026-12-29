@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Мои партии · Орбита 107</title>
+<style>body{background:#0b1528;color:#edf6ff;font:16px/1.6 system-ui;max-width:740px;padding:4vw;margin:auto}a,b{color:#86eacf}article{padding:20px;margin:12px 0;background:#172b44;border-radius:20px}p{color:#b4cadf}h2{font-size:20px;margin:0}button{background:#86eacf;border:none;padding:12px 18px;font:inherit;border-radius:12px;cursor:pointer}button+button{background:#263e5a;color:white}</style>
+<a href="./">← Все игры</a><h1>Мои партии</h1><p>Только в этом браузере. До 200 последних игровых сессий за 35 дней. Считаем с первого хода. Паузы дольше минуты и время в скрытой вкладке не учитываем в активном времени.</p>
+<main></main><button id="export">Скачать сводку</button> <button id="clear">Очистить статистику</button>
+<p>Сайт не отправляет эти сведения в студию. В файл войдут только суммы по играм, дням возвращения, источникам и этапам. Очистка статистики не затронет сохранения.</p>
+<script>
+const key='orbit107-local-stats-1',summary={version:1,games:{}};let entries=[];
+try{entries=JSON.parse(localStorage.getItem(key)||'[]').filter(v=>v.touch>Date.now()-35*86400000)}catch{}
+const main=document.querySelector('main');
+for(let [game,title] of Object.entries({planet:'Планета на ладони',daily:'Экспедиции',week:'Семь ночей',month:'Тридцать дней'})){
+ const rows=entries.filter(v=>v.game===game);if(!rows.length)continue;
+ let a=summary.games[game]={sessions:rows.length,seconds:Math.round(rows.reduce((v,r)=>v+r.ms,0)/1000),returnDays:new Set(rows.map(r=>r.day)).size-1,sources:{},levels:{}};
+ let passed=0;
+ for(let row of rows){
+  a.sources[row.source]=(a.sources[row.source]||0)+1;
+  for(let l of row.levels){
+   let t=a.levels[l.n]??={starts:0,pass:0,fail:0};t.starts++;if(l.outcome)t[l.outcome]++;if(l.outcome==='pass')passed++
+  }
+ }
+ let item=document.createElement('article');
+ item.innerHTML='<h2>'+title+'</h2><b>Сессий — '+a.sessions+' · '+Math.floor(a.seconds/60)+' мин '+a.seconds%60+' сек</b><br>Дней возвращения — '+a.returnDays+' · Пройдено этапов — '+passed;
+ main.append(item)
+}
+if(!entries.length)main.textContent='Сделай первый ход, и здесь появится статистика.';
+document.querySelector('#export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(summary)],{type:'application/json'}));a.download='orbita-stats.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.querySelector('#clear').onclick=()=>{if(confirm('Очистить только статистику партий?')){localStorage.removeItem(key);location.reload()}};
+</script></html>
