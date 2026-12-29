@@ -1,7 +1,7 @@
 'use strict';
 const el=id=>document.getElementById(id), modal=el('modal'), sky=el('sky'),field=el('field'),g=field.getContext('2d'),bg=sky.getContext('2d'),tau=2*Math.PI;
 let W,H,S,cx,cy,tiles=[],moves=0,historyList=[],lit=0,hint=null,paused=false,ysdk,ac,ad=false,ready=false;
-let day=/*daily*/null;
+let day=null;
 let save={scores:{},level:1,sound:true};
 try{Object.assign(save,JSON.parse(localStorage.getItem('orbit107-v1')))}catch{}
 const persist=()=>{try{localStorage.setItem('orbit107-v1',JSON.stringify(save))}catch{}};
@@ -14,8 +14,8 @@ function ping(hz){
 }
 function sound(){el('audio').textContent=save.sound?'Звук вкл':'Звук выкл'}
 el('audio').onclick=()=>{save.sound=!save.sound;sound();persist();ping(520)};
-function stop(){ysdk?.features.GameplayAPI?.stop()}
-function start(){if(!modal.open&&!ad&&!paused&&!document.hidden)ysdk?.features.GameplayAPI?.start()}
+let playing=false;function stop(){if(playing)ysdk?.features.GameplayAPI?.stop();playing=false}
+function start(){if(ready&&!playing&&!modal.open&&!ad&&!paused&&!document.hidden){ysdk?.features.GameplayAPI?.start();playing=true}}
 function pause(){stop();ac?.suspend().catch(()=>{})}
 document.addEventListener('visibilitychange',()=>document.hidden?pause():start());
 function path(c,pts,color,w=0,close=true){
@@ -132,11 +132,11 @@ function next(){
 function win(){
  let end=stage===3||(!stage&&level===48);
  show(end?'Маршрут завершён!':'Планета ожила!',moves+' ходов · Лучший результат — '+save.scores[key()],
- [[end?'В кампанию':'Дальше →',()=>{if(!stage&&level%5===0&&level!==lastAd&&ysdk&&!ad){lastAd=level;ad=true;pause();let done=()=>{if(ad){ad=false;next()}};try{ysdk.adv.showFullscreenAdv({callbacks:{onClose:done,onError:done,onOffline:done}})}catch{done()}}else next()},'primary'],['Повторить',()=>{if(!ad)init()}]])
+ [[end?'В кампанию':'Дальше →',()=>{if(ad)return;if(!stage&&level%5===0&&level!==lastAd&&ysdk&&!ad){lastAd=level;ad=true;pause();let done=()=>{if(ad){ad=false;next()}};try{ysdk.adv.showFullscreenAdv({callbacks:{onClose:done,onError:done,onOffline:done}})}catch{done()}}else next()},'primary'],['Повторить',()=>{if(!ad)init()}]])
 }
 let lastAd=0;
 function move(t,turn=1){
- if(!t?.r||ad||paused||modal.open||lit===tiles.length)return;
+ if(!ready||!t?.r||ad||paused||modal.open||lit===tiles.length)return;
  let prev=lit;t.m=rot(t.m,(turn+6)%6);t.stamp=performance.now();t.turn=turn;hint=null;
  if(turn===1){historyList.push(t);moves++}else moves--;
  update();storeRun();ping(lit>prev?540:310);
@@ -157,10 +157,10 @@ el('levels').onclick=()=>{if(lit!==tiles.length)show('Выбери орбиту'
 el('today').onclick=()=>{if(lit!==tiles.length)show(day.title,day.post,[[stage?'В кампанию':'В экспедицию',()=>{stage=stage?0:1;init()},'primary'],['Назад',closeMenu]])};
 async function boot(){
  if(window.YaGames){try{ysdk=await YaGames.init();ysdk.on('game_api_pause',()=>{paused=true;pause()});ysdk.on('game_api_resume',()=>{paused=false;start()})}catch{}}
- if(!day){try{day=await (await fetch('daily.json',{cache:'no-cache',signal:AbortSignal.timeout(3000)})).json()}catch{}}
+ if(!day&&location.protocol!=='file:'){try{day=await (await fetch('daily.json',{cache:'no-cache',signal:AbortSignal.timeout(3000)})).json()}catch{}}
  let date=new Date().toISOString().slice(0,10);
  day??={title:'Море света',shape:'Ветви',post:'Пройди три орбиты за минимальное число ходов.',brief:'Зажги все каналы от ядра.',seed:Math.floor(Date.now()/86400000),date};
  if(save.date===day.date)stage=save.stage||0;
- sound();init(true);window.onresize=resize;requestAnimationFrame(frame);ysdk?.features.LoadingAPI?.ready();ready=true;start()
+ sound();init(true);document.body.inert=false;window.onresize=resize;requestAnimationFrame(frame);ysdk?.features.LoadingAPI?.ready();ready=true;start()
 }
 boot();
