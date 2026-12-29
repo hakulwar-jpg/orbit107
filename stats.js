@@ -5,7 +5,7 @@
  try{
   db=JSON.parse(localStorage.getItem(slot)||'[]');
   if(!Array.isArray(db))db=[];
-  if(source&&['vk','feed','journal','catalog','share','guide'].includes(source))sessionStorage.setItem('orbit-source',source);
+  if(source&&['vk','feed','journal','catalog','share','guide','github','press','heapplay'].includes(source))sessionStorage.setItem('orbit-source',source);
   source=sessionStorage.getItem('orbit-source')||'direct'
  }catch{}
  const save=()=>{try{localStorage.setItem(slot,JSON.stringify(db))}catch{}};

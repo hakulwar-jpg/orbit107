@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Орбита 107 · Две игры за полминуты</title>
+<meta name="description" content="Посмотрите, как оживает маленькая планета и как устроена жизнь над водой в башне. Два коротких видео и две бесплатные игры для телефона и компьютера.">
+<link rel="canonical" href="https://hakulwar-jpg.github.io/orbit107/press/">
+<meta property="og:url" content="https://hakulwar-jpg.github.io/orbit107/press/">
+<meta property="og:title" content="Орбита 107 · Две игры за полминуты">
+<meta property="og:description" content="Зажечь планету или вывести шестерых из затопленного города? Посмотри короткие ролики и выбирай, во что сыграть.">
+<meta property="og:image" content="https://hakulwar-jpg.github.io/orbit107/press/games.jpg">
+<link rel="icon" href="../games/orbita.svg">
+<style>
+*{box-sizing:border-box}body{max-width:1220px;margin:auto;padding:20px 5% 44px;background:radial-gradient(ellipse at 10% 12%,#18304c,transparent 58%),#080f20;color:#f1f7ff;font:16px/1.5 system-ui,sans-serif}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}a{color:#93e5d7;text-decoration:none}a:hover{text-decoration:underline}nav a:first-child{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:2px;color:white}nav{border-bottom:1px solid #fff2;padding-bottom:18px;font-size:14px}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.052em;line-height:1.04;margin:40px 0 16px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:26px 0}article{display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff20;background:#111f35;border-radius:22px;--accent:#88efcf}article+article{--accent:#ffce85}
+p{color:#bdcde1;margin:0}button{font:inherit;cursor:pointer;border:none;color:white}.preview{padding:0;position:relative;display:block;background:#0b152d;width:100%;aspect-ratio:1.85;overflow:hidden}.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}.preview span{position:absolute;bottom:15px;left:16px;background:#081324e8;border:1px solid #fff4;padding:8px 14px;border-radius:20px;font-size:14px;font-weight:650}.preview:hover span{background:var(--accent);color:#0e1c30}
+.info{padding:22px;display:flex;flex-direction:column;flex:1}h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.03em;line-height:1.2;margin:6px 0 12px}.info p{margin-bottom:22px}.row{margin-top:auto}small{font-size:12px;letter-spacing:.11em;color:var(--accent);font-weight:700}.play{background:var(--accent);padding:11px 20px;font-weight:700;border-radius:13px;color:#0a1a2e}footer{margin-top:30px;font-size:14px}dialog{border:none;background:#0b172b;color:#fff;border-radius:16px;padding:12px;max-width:95vw;max-height:96dvh}dialog::backdrop{background:#010710d9}dialog button{background:#203852;padding:7px 14px;border-radius:12px}video{display:block;max-height:73dvh;max-width:88vw;margin-top:12px;border-radius:8px}
+@media(max-width:740px){main{grid-template-columns:1fr}nav a:first-child{letter-spacing:1px}nav{font-size:13px}h1{margin-top:26px}.info{padding:17px}.row{gap:8px;font-size:14px}}
+</style></head>
+<body><nav><a href="../games/"><img src="../games/orbita.svg" width="36" alt="">ОРБИТА 107</a><a href="../journal/">Задания дня ↗</a></nav>
+<h1>Две игры за полминуты</h1><p>Посмотри, как устроена каждая игра, или сразу сделай первый ход. Обе работают в браузере без регистрации.</p>
+<main><article><button class="preview" data-film="planet" aria-label="Смотреть видео игры Планета на ладони"><img src="../games/planet.jpg" alt="Планета из шестиугольных островков"><span>▶ &nbsp; Смотреть · 0:20</span></button>
+<div class="info"><small>ГОЛОВОЛОМКА / 48 УРОВНЕЙ</small><h2>Планета на ладони</h2><p>Один поворот — и свет от ядра пробегает по целой цепочке островков. Найди путь к каждой клетке, а потом попробуй обойтись меньшим числом ходов.</p>
+<div class="row"><a class="play" href="../?campaign=1&amp;src=press">Играть →</a><a href="../?daily=1&amp;src=press">Экспедиция дня</a></div></div></article>
+<article><button class="preview" data-film="tower" aria-label="Смотреть видео игры Последний этаж"><img src="../games/tower.jpg" alt="Убежище в затопленном городе"><span>▶ &nbsp; Смотреть · 0:12</span></button>
+<div class="info"><small>ВЫЖИВАНИЕ / 4 ФИНАЛА</small><h2>Последний этаж</h2><p>У шестерых жителей затопленной башни есть запас еды, антенна и 30 дней. Выйди на связь, построй оранжерею и оставь достаточно энергии на ночь.</p>
+<div class="row"><a class="play" href="../tower/campaign.html?src=press">Играть →</a><a href="../tower/?src=press">Короткая партия</a></div></div></article></main>
+<footer><a href="../guide/">Как спасти всех шестерых</a><a href="../games/privacy.html">Настройки аналитики</a></footer>
+<dialog aria-labelledby="name"><div class="row"><b id="name"></b><button id="close">Закрыть ×</button></div><video controls playsinline muted></video></dialog>
+<script>
+const modal=document.querySelector('dialog'),film=document.querySelector('video');
+for(const b of document.querySelectorAll('.preview'))b.onclick=()=>{
+ document.querySelector('#name').textContent=b.closest('article').querySelector('h2').textContent;
+ film.src=b.dataset.film+'.mp4';modal.showModal();film.play().catch(()=>{});
+};
+document.querySelector('#close').onclick=()=>modal.close();
+modal.onclose=()=>{film.pause();film.removeAttribute('src');film.load()};
+</script><script src="../insights.js"></script></body></html>

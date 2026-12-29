@@ -2,26 +2,28 @@
  'use strict';
  const BASE='https://hakulwar-jpg.github.io/orbit107/',ID=116287150,key='orbit107-ym-choice-v1';
  const path=location.pathname.replace(/index\.html$/,'').slice('/orbit107/'.length);
- const pages=['','games/','tower/','tower/campaign.html','journal/','guide/'];
+ const pages=['','games/','tower/','tower/campaign.html','journal/','guide/','press/'];
  if(location.origin!=='https://hakulwar-jpg.github.io'||!location.pathname.startsWith('/orbit107/')||!pages.includes(path)||window.top!==window.self)return;
  const q=new URLSearchParams(location.search);
  if(navigator.webdriver||q.has('qa')||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
  let choice=()=>{try{return localStorage.getItem(key)}catch{return 'no'}};
- const known=['vk','journal','feed','catalog','share','guide'];
+ const known=['vk','journal','feed','catalog','share','guide','github','press','heapplay'];
  let source=q.get('src'),ref='';
  try{
   const prev=new URL(document.referrer);
-  if(prev.protocol==='https:'&&/(^|\.)(yandex\.ru|ya\.ru|google\.com|google\.ru|vk\.com|vk\.ru|mail\.ru|bing\.com|grandgames\.ru)$/.test(prev.hostname))ref=prev.origin+'/';
+  if(prev.protocol==='https:'&&/(^|\.)(yandex\.ru|ya\.ru|google\.com|google\.ru|vk\.com|vk\.ru|mail\.ru|bing\.com|grandgames\.ru|heapplay\.com|github\.com)$/.test(prev.hostname))ref=prev.origin+'/';
  }catch{}
  try{
+  if(!known.includes(source)&&ref.includes('heapplay.com/'))source='heapplay';
+  if(!known.includes(source)&&ref.includes('github.com/'))source='github';
   if(known.includes(source)){
    const first=sessionStorage.getItem('orbit107-channel');
-   if(!first||!['journal','guide'].includes(source)||ref)sessionStorage.setItem('orbit107-channel',source);
+   if(!first||!['journal','guide','press'].includes(source)||ref)sessionStorage.setItem('orbit107-channel',source);
   }
   else if(ref)sessionStorage.removeItem('orbit107-channel');
   source=sessionStorage.getItem('orbit107-channel')
  }catch{}
- if(!known.includes(source))source='other';
+ if(source==='other'||!known.includes(source))source=ref.includes('heapplay.com/')?'heapplay':ref.includes('github.com/')?'github':'other';
  const url=BASE+path+(source==='other'?'':'?src='+source);
  let active=false,game='',level=0,ms=0,tickAt=0,touch=0,sent=false,done=false;
  const send=(...args)=>{if(active&&choice()==='yes')try{window.ym(ID,...args)}catch{}};
