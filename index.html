@@ -43,10 +43,13 @@ nav{top:2%}footer{bottom:2%}button{min-height:34px;font-size:12px;padding:0 10px
 main{top:49%;width:32%;left:4%}p{font-size:13px;line-height:1.25;margin-bottom:8px}h1{font-size:7.6vh;margin:6px 0}small{font-size:10px}.stats b{font-size:17px}.stats{gap:14px}
 }
 @media(max-width:365px){nav strong{font-size:0}button{font-size:12px;padding:0 8px}}
+nav strong a{display:flex;align-items:center;gap:12px;color:#dcfff8;pointer-events:auto;text-decoration:none}
+@media(max-width:530px){nav strong a{gap:7px;letter-spacing:0;font-size:12px}nav{gap:4px}nav button{padding:0 7px}}
+@media(max-width:355px){nav strong a{font-size:11px}nav .logo{display:none}}
 </style></head>
 <body inert oncontextmenu="return false">
 <canvas id="sky"></canvas><canvas id="field" aria-label="Игровое поле. Нажмите на плитку для поворота."></canvas>
-<nav><strong><i class="logo"></i>ОРБИТА 107</strong><button id="today">✧ Экспедиция дня</button><button id="audio" aria-label="Звук">Звук вкл</button></nav>
+<nav><strong><a href="games/"><i class="logo"></i>← Все игры</a></strong><button id="today">✧ Экспедиция дня</button><button id="audio" aria-label="Звук">Звук вкл</button></nav>
 <main><small id="level"></small><h1>Планета <br><em>на ладони</em></h1><p id="goal"></p>
 <div class="stats"><div><span>Ожило</span><b id="lit"></b></div><div><span>Ходы</span><b id="steps"></b></div><div><span>Рекорд</span><b id="best"></b></div></div></main>
 <footer><button id="reset">↺ Заново</button><button id="levels">Уровни</button><button id="undo">Отменить</button><button id="hint" class="primary">✧ Подсказка</button></footer>

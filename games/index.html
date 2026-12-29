@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Орбита 107 · Игры в браузере</title>
+<meta name="description" content="Играй бесплатно без регистрации. Проведи свет от ядра в «Планете на ладони» или спаси жителей башни в «Последнем этаже».">
+<meta name="theme-color" content="#090e1f"><meta property="og:image" content="https://hakulwar-jpg.github.io/orbit107/games/planet.jpg">
+<link rel="icon" href="orbita.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 'Segoe UI',system-ui,sans-serif;color:#eef6ff;background:radial-gradient(ellipse at 2% 5%,#16324b80,transparent 58%),radial-gradient(ellipse at 92% 25%,#37234980,transparent 56%),#080e20;min-height:100vh}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
+header,section,footer{max-width:1160px;width:90%;margin:auto}
+header,nav,footer,.row,.sub,.daily,.control,.titlebar{display:flex;align-items:center}
+header,footer,.row,.titlebar{justify-content:space-between}
+header{height:84px;border-bottom:1px solid #879fc82e}
+.brand{font-weight:800;letter-spacing:3.2px;font-size:16px;display:flex;align-items:center;gap:12px}
+a{color:inherit;text-decoration:none}
+button{color:inherit;cursor:pointer;background:transparent;font:inherit;border:0}
+nav{gap:28px;font-size:15px;color:#bfccdf;font-weight:600}nav a:hover,button:hover{color:#8bf4d5}
+h1,h2,h3,p{margin:0}
+.titlebar{align-items:flex-end;margin:clamp(24px,4vh,48px) 0 25px;gap:16px}
+h1{font-size:clamp(33px,4vw,55px);line-height:1.04;letter-spacing:-.05em}
+.titlebar p{color:#aabed9;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{--main:#87f2d1;overflow:hidden;border:1px solid #c0dcff2b;border-radius:26px;background:#111e36;transition:transform .25s,border-color .25s}
+.card:nth-child(2){--main:#ffd199;background:#201e34}
+.card:hover{transform:translateY(-3px);border-color:var(--main)}
+.pic{position:relative;overflow:hidden;aspect-ratio:2.05;background:#142442}.pic img,.pic canvas{object-fit:cover;display:block;width:100%;height:100%}.pic canvas{object-position:center 46%;image-rendering:pixelated}
+.tag{position:absolute;top:15px;left:16px;background:#081226cc;border:1px solid #fff3;border-radius:22px;font-size:13px;font-weight:600;padding:6px 12px;color:var(--main);backdrop-filter:blur(8px)}
+.info{padding:21px 26px 23px}.info p{color:#b9c9df;margin:10px 0 19px;font-size:16px;max-width:30em;min-height:2.9em}
+h2{font-size:clamp(24px,2.7vw,34px);line-height:1.1;letter-spacing:-.04em}
+.sub{gap:8px;color:#b1bfda;font-size:14px}.control{padding:11px 20px;font-weight:700;color:#0c1a28;gap:13px;border-radius:14px;background:var(--main)}
+.control:after{content:"";border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid}
+.stamp{display:flex;gap:8px;align-items:center}.stamp:before{content:'';display:block;width:7px;height:7px;border-radius:50%;background:var(--main)}
+.daily{position:relative;overflow:hidden;margin:22px 0;gap:20px;padding:20px 26px;border-radius:23px;background:linear-gradient(115deg,#112f43,#13253f 66%,#232545);border:1px solid #8ceadc40}
+#moon{width:88px;height:80px;flex-shrink:0}.daily article{flex:1}
+h3{font-size:25px;letter-spacing:-.03em}.daily p{color:#bbcee0;font-size:15px}
+small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#86e6d3}
+.daily a{padding:10px 18px;font-size:15px;border-radius:14px;border:1px solid #a6d9e963;background:#0b1c3770;font-weight:600}
+.daily a:hover{background:#355777}
+footer{padding:8px 0 26px;color:#95a9c5;font-size:13px}footer button{padding:6px 0}
+dialog{background:#162840;border:1px solid #536a85;color:#e3efff;border-radius:21px;width:min(420px,92vw);padding:26px}
+dialog p{margin:13px 0 24px;color:#c7d7ec}dialog button{background:#82efcc;color:#102334;border-radius:12px;padding:10px 16px;font-weight:600}dialog button:hover{color:#132740}dialog::backdrop{background:#040919b8}
+@media(max-width:900px){.titlebar p{display:none}.info{padding:16px}.control{padding:10px 12px;font-size:14px}.sub{font-size:13px}.info p{min-height:4.3em;font-size:15px}.daily{gap:12px}#moon{width:70px}}
+@media(max-width:720px){header,section,footer{width:92%;max-width:530px}header{height:68px}.brand{font-size:13px;letter-spacing:2px;gap:5px}.brand img{width:34px}nav{gap:8px;font-size:13px}nav a:first-child{display:none}.grid{grid-template-columns:1fr;gap:16px}.card{border-radius:19px}.info{padding:17px 18px}.info p{min-height:0;margin:8px 0 15px}.pic{aspect-ratio:1.92}.tag{font-size:12px;top:10px;left:10px}.daily{margin:16px 0;flex-wrap:wrap;padding:16px}.daily article{flex:1 0 62%}.daily a{width:100%;text-align:center}.daily p{font-size:14px}.titlebar{margin:24px 0 18px}.stamp{gap:5px}h3{font-size:21px}footer{font-size:12px}.daily small{letter-spacing:1.1px}.control{gap:8px}.info .row{gap:5px}}
+</style></head>
+<body><canvas id="stars"></canvas>
+<header><div class="brand"><img src="orbita.svg" width="46" alt="">ОРБИТА 107</div><nav><a href="#daily">Экспедиция дня</a><button id="about">О студии</button></nav></header>
+<section><div class="titlebar"><h1>Во что сыграем?</h1><p>Бесплатно в браузере · Без регистрации</p></div>
+<div class="grid">
+<a class="card" href="../?campaign=1" aria-label="Играть в Планету на ладони"><div class="pic"><img src="planet.jpg" alt="Маленькая планета из светящихся шестиугольников"><span class="tag">Головоломка</span></div>
+<div class="info"><h2>Планета на ладони</h2><p>Поверни островки, чтобы провести свет от ядра. С каждой новой связью на планете вырастает лес.</p><div class="row"><div class="sub"><span id="ps" class="stamp">48 уровней</span></div><b class="control" id="pc">Играть</b></div></div></a>
+<a class="card" href="../tower/" aria-label="Играть в Последний этаж"><div class="pic"><canvas id="tower"></canvas><span class="tag">Выживание · 0.1</span></div>
+<div class="info"><h2>Последний этаж</h2><p>Вода поднимается. Распредели припасы, передай шесть сигналов и продержись до прибытия катера.</p><div class="row"><div class="sub"><span id="ts" class="stamp">7 ночей · 2 режима</span></div><b class="control" id="tc">Играть</b></div></div></a>
+</div>
+<div class="daily" id="daily"><svg id="moon" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="l" x2="1" y2="1"><stop stop-color="#fff5c3"/><stop offset=".44" stop-color="#f8a374"/><stop offset="1" stop-color="#af4b84"/></linearGradient></defs><g transform="rotate(-27 50 45)"><ellipse cx="50" cy="45" rx="49" ry="15" fill="none" stroke="#fdc99e" stroke-width="2"/><circle cx="50" cy="45" r="32" fill="url(#l)"/><path d="M25 25Q45 32 77 30M19 48Q40 52 81 44M29 66Q54 69 75 58" stroke="#763c7b" opacity=".23" stroke-width="5" fill="none"/><path d="M1 45a49 15 0 0 0 98 0" fill="none" stroke="#ffedd1" stroke-width="3"/><circle cx="93" cy="37" r="4" fill="#ffffdd"/></g></svg>
+<article><small>Планета на ладони · Экспедиция дня</small><h3 id="titleDay">Море света</h3><p id="desc">Три новые головоломки каждый день.</p></article><a href="../?daily=1">В экспедицию &nbsp; →</a></div>
+</section>
+<footer><span>© Орбита 107</span><button id="data">Где хранятся сохранения?</button></footer>
+<dialog id="modal"><h3></h3><p></p><button>Понятно</button></dialog>
+<script src="../tower/scene.js"></script><script>
+const $=id=>document.getElementById(id);
+function draw(){
+ let a=$('stars'),g=a.getContext('2d');a.width=innerWidth;a.height=innerHeight;
+ for(let i=0;i<230;i++){g.fillStyle='rgba(170,215,254,'+Math.random()*.42+')';let r=Math.random()*1.7;g.fillRect(Math.random()*a.width,Math.random()*a.height,r,r)}
+}
+draw();window.onresize=draw;
+city($('tower'),()=>({day:3,sig:3,e:4,people:6,motor:true,garden:true,flash:-1}));
+function update(){
+ try{
+ let p=JSON.parse(localStorage.getItem('orbit107-v1')),t=JSON.parse(localStorage.getItem('orbita-tower-v1'));
+ if(p){let count=Object.keys(p.scores||{}).filter(x=>/^l\d+$/.test(x)).length;
+ $('ps').textContent='Пройдено '+count+' из 48';$('pc').textContent=count||p.campaign?.moves||p.run?.moves?'Продолжить':'Играть'}
+ if(t?.s){$('ts').textContent=t.s.status==='live'?'День '+t.s.day+' · Люди '+t.s.p:'Рекорд · '+t.best+' спасено';$('tc').textContent=t.s.status==='live'?'Продолжить':'Итоги'}
+ }catch{}
+ fetch('../daily.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{$('titleDay').textContent=d.title;$('desc').textContent=d.brief}).catch(()=>{})
+}
+window.onpageshow=update;
+function explain(title,desc){let m=$('modal');m.querySelector('h3').textContent=title;m.querySelector('p').textContent=desc;m.querySelector('button').onclick=()=>m.close();m.showModal()}
+$('about').onclick=()=>explain('Орбита 107','Мы делаем короткие игры для телефона и компьютера. Здесь можно оживить маленькую планету или взять под опеку последнюю жилую башню. Обе игры работают без регистрации. Новая экспедиция появляется каждый день.');
+$('data').onclick=()=>explain('Прогресс в браузере','Игра запоминает ходы и рекорды в этом браузере на устройстве. После очистки данных сайта они исчезнут. У приложения Android отдельное сохранение.');
+</script></body></html>

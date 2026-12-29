@@ -108,12 +108,15 @@ function init(restore=false){
  if(modal.open)modal.close();historyList=[];hint=null;moves=0;
  tiles=stage?board(6+(stage-1)*11,day.seed+stage-1,day.shape):board(level);
  tiles.sort((a,b)=>a.r-b.r);
+ if(restore&&save.run?.key!==key())save.run=stage?save.daily:save.campaign;
  if(restore&&save.run?.key===key()&&save.run.m.length===tiles.length){
  tiles.forEach((t,i)=>t.m=save.run.m[i]);moves=save.run.moves
  }
  save.level=level;save.stage=stage;save.date=day.date;update();storeRun();resize();start()
 }
-function storeRun(){save.run=lit===tiles.length?null:{key:key(),moves,m:tiles.map(t=>t.m)};persist()}
+function storeRun(){save.run=lit===tiles.length?null:{key:key(),moves,m:tiles.map(t=>t.m)};
+ if(stage){save.daily=save.run;save.dailyStage=stage;save.dailyDate=day.date}else save.campaign=save.run;
+ persist()}
 function show(title,msg,buttons,grid=false){
  stop();modal.replaceChildren();
  function add(tag,txt){let e=document.createElement(tag);e.textContent=txt;modal.append(e);return e}
@@ -126,7 +129,7 @@ function show(title,msg,buttons,grid=false){
 function closeMenu(){modal.close();start()}
 modal.oncancel=e=>{e.preventDefault();if(lit!==tiles.length)closeMenu();else win()};
 function next(){
- if(stage){stage=(stage+1)%4}else level=level%48+1;
+ if(stage){stage=(stage+1)%4;if(!stage){save.dailyStage=1;init(true);return}}else level=level%48+1;
  init()
 }
 function win(){
@@ -153,8 +156,8 @@ el('hint').onclick=()=>{
  if(hint){let n=1;while(n<6&&rot(hint.m,n)!==hint.base)n++;el('goal').textContent='Нажми на выделенную плитку '+n+' '+(n===1?'раз':n===5?'раз':'раза')+'.'}
 };
 el('reset').onclick=()=>{if(lit!==tiles.length)init()};
-el('levels').onclick=()=>{if(lit!==tiles.length)show('Выбери орбиту','',Array.from({length:48},(_,i)=>[i+1,()=>{level=i+1;stage=0;init()},!stage&&level===i+1?'primary':save.scores['l'+(i+1)]?'done':'']),true)};
-el('today').onclick=()=>{if(lit!==tiles.length)show(day.title,day.post,[[stage?'В кампанию':'В экспедицию',()=>{stage=stage?0:1;init()},'primary'],['Назад',closeMenu]])};
+el('levels').onclick=()=>{if(lit!==tiles.length)show('Выбери орбиту','',Array.from({length:48},(_,i)=>[i+1,()=>{level=i+1;stage=0;init(true)},!stage&&level===i+1?'primary':save.scores['l'+(i+1)]?'done':'']),true)};
+el('today').onclick=()=>{if(lit!==tiles.length)show(day.title,day.post,[[stage?'В кампанию':'В экспедицию',()=>{stage=stage?0:(save.dailyStage||1);init(true)},'primary'],['Назад',closeMenu]])};
 async function boot(){
  if(window.YaGames){try{ysdk=await YaGames.init();
  const lang=ysdk.environment.i18n.lang;
@@ -167,7 +170,12 @@ async function boot(){
  if(!day&&location.protocol!=='file:'){try{day=await (await fetch('daily.json',{cache:'no-cache',signal:AbortSignal.timeout(3000)})).json()}catch{}}
  let date=new Date().toISOString().slice(0,10);
  day??={title:'Море света',shape:'Ветви',post:'Пройди три орбиты за минимальное число ходов.',brief:'Зажги все каналы от ядра.',seed:Math.floor(Date.now()/86400000),date};
+ if(save.run?.key?.startsWith('l'))save.campaign=save.run;
  if(save.date===day.date)stage=save.stage||0;
+ if(save.dailyDate!==day.date){save.daily=null;save.dailyStage=1}
+ if(new URLSearchParams(location.search).has('campaign'))stage=0;
+ if(new URLSearchParams(location.search).get('daily')==='1'&&!stage)stage=save.dailyStage||1;
+ if(location.search&&location.protocol!=='file:')history.replaceState(null,'',location.pathname);
  sound();init(true);document.body.inert=false;window.onresize=resize;requestAnimationFrame(frame);ysdk?.features.LoadingAPI?.ready();ready=true;start()
 }
 boot();
