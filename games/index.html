@@ -57,7 +57,7 @@ dialog p{margin:13px 0 24px;color:#c7d7ec}dialog button{background:#82efcc;color
 <div class="daily" id="daily" style="margin-top:0"><svg id="moon" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="l" x2="1" y2="1"><stop stop-color="#fff5c3"/><stop offset=".44" stop-color="#f8a374"/><stop offset="1" stop-color="#af4b84"/></linearGradient></defs><g transform="rotate(-27 50 45)"><ellipse cx="50" cy="45" rx="49" ry="15" fill="none" stroke="#fdc99e" stroke-width="2"/><circle cx="50" cy="45" r="32" fill="url(#l)"/><path d="M25 25Q45 32 77 30M19 48Q40 52 81 44M29 66Q54 69 75 58" stroke="#763c7b" opacity=".23" stroke-width="5" fill="none"/><path d="M1 45a49 15 0 0 0 98 0" fill="none" stroke="#ffedd1" stroke-width="3"/><circle cx="93" cy="37" r="4" fill="#ffffdd"/></g></svg>
 <article><small>Планета на ладони · Экспедиция дня</small><h3 id="titleDay">Море света</h3><p id="desc">Три новые головоломки каждый день.</p></article><a href="../?daily=1">В экспедицию &nbsp; →</a></div>
 </section>
-<div style="display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:15px;color:#87edd3;margin:16px"><a href="../journal/">Журнал и советы</a><a href="stats.html">Мои партии</a></div><footer><span>© Орбита 107</span><button id="data">Где хранятся сохранения?</button></footer>
+<div style="display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:15px;color:#87edd3;margin:16px"><a href="../journal/">Журнал и советы</a><a href="../guide/">Как спасти всех</a><a href="stats.html">Мои партии</a><a href="privacy.html">Аналитика</a></div><footer><span>© Орбита 107</span><button id="data">Где хранятся сохранения?</button></footer>
 <dialog id="modal"><h3></h3><p></p><button>Понятно</button></dialog>
 <script src="../tower/scene.js"></script><script>
 const $=id=>document.getElementById(id);
@@ -81,4 +81,4 @@ window.onpageshow=update;
 function explain(title,desc){let m=$('modal');m.querySelector('h3').textContent=title;m.querySelector('p').textContent=desc;m.querySelector('button').onclick=()=>m.close();m.showModal()}
 $('about').onclick=()=>explain('Орбита 107','Мы делаем короткие игры для телефона и компьютера. Здесь можно оживить маленькую планету или взять под опеку последнюю жилую башню. Обе игры работают без регистрации. Новая экспедиция появляется каждый день.');
 $('data').onclick=()=>explain('Прогресс в браузере','Игра запоминает ходы и рекорды в этом браузере на устройстве. После очистки данных сайта они исчезнут. У приложения Android отдельное сохранение.');
-</script></body></html>
+</script><script src="../insights.js"></script></body></html>

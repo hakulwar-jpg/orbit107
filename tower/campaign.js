@@ -10,7 +10,7 @@ function menu(title,msg,choices){
 function again(){s=begin(seed??crypto.getRandomValues(new Uint32Array(1))[0],rules);stack=[];render();window.scrollTo(0,0)}
 function finish(){menu({lost:'Пустая башня',adrift:'По течению',boat:'На большую землю',sky:'Над облаками'}[s.status],endings[s.status]+'\n\nЖители — '+s.p+' из 6. Сигналы — '+s.sig+' из 15. Этажи — '+s.floor+' из 3.',[['Новая кампания',again],['К играм',()=>location.assign('../games/')]])}
 function night(){
- const d=s.day;rest(s);stack=[];flash=-1;window.orbitTrack?.('month',d,s.status==='lost'?'fail':'pass');render();
+ const d=s.day;rest(s);stack=[];flash=-1;window.orbitTrack?.('month',d,s.status==='lost'?'fail':'pass',s.status);render();
  if(s.status!=='live')finish();else window.scrollTo(0,0)
 }
 function render(){

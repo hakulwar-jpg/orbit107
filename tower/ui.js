@@ -20,7 +20,7 @@ function finish(){
  menu(title,msg,[['Ещё раз',()=>again(s.hard)],[s.hard?'Обычный режим':'Суровый режим',()=>again(!s.hard)],['К играм',()=>location.assign('../games/')]])
 }
 function endDay(){
- let before=s.day;night(s);window.orbitTrack?.('week',before,['win','live'].includes(s.status)?'pass':'fail');stack=[];flash=-1;
+ let before=s.day;night(s);window.orbitTrack?.('week',before,['win','live'].includes(s.status)?'pass':'fail',s.status);stack=[];flash=-1;
  if(s.status==='win'){let k=s.hard?'hard':'normal';stats[k]=Math.max(s.p,stats[k]||0);best=Math.max(s.p,best)}
  render();window.scrollTo({top:0,behavior:'smooth'});if(s.status!=='live')finish()
 }

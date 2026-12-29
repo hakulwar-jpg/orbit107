@@ -5,7 +5,7 @@
  try{
   db=JSON.parse(localStorage.getItem(slot)||'[]');
   if(!Array.isArray(db))db=[];
-  if(source&&['vk','feed','journal','catalog'].includes(source))sessionStorage.setItem('orbit-source',source);
+  if(source&&['vk','feed','journal','catalog','share','guide'].includes(source))sessionStorage.setItem('orbit-source',source);
   source=sessionStorage.getItem('orbit-source')||'direct'
  }catch{}
  const save=()=>{try{localStorage.setItem(slot,JSON.stringify(db))}catch{}};
@@ -17,7 +17,8 @@
  }
  addEventListener('pagehide',tick);document.addEventListener('visibilitychange',tick);
  setInterval(()=>{if(!document.hidden&&record&&Date.now()-record.touch<60000)tick()},5000);
- window.orbitTrack=(game,n,outcome)=>{
+ window.orbitTrack=(game,n,outcome,ending)=>{
+  window.orbitEvent?.(game,n,outcome,ending);
   let now=Date.now();
   if(!record||record.game!==game||now-record.touch>30*60000){
    try{db=JSON.parse(localStorage.getItem(slot)||'[]')}catch{}

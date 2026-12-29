@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Настройки аналитики · Орбита 107</title>
+<style>body{background:#0b1528;color:#edf6ff;font:16px/1.6 system-ui;max-width:710px;padding:4vw;margin:auto}a,b{color:#86eacf}article{padding:18px 22px;margin:20px 0;background:#172b44;border-radius:20px}p,li{color:#c3d6e8}h2{font-size:21px}h1{line-height:1.1}button{background:#25455e;border:none;color:white;padding:13px;font:inherit;border-radius:12px;cursor:pointer;margin:4px}button:hover{background:#376075}</style></head>
+<body><a href="./">← Все игры</a><h1>Настройки аналитики</h1>
+<article><b role="status" id="status"></b><p>Настройка действует для игр, журнала и каталога «Орбиты 107» в этом браузере. Игры доступны при любом выборе.</p>
+<button id="stop">Отключить Метрику</button><button id="allow">Разрешить Метрику</button></article>
+<h2>Что остаётся в браузере</h2><p>Здесь хранятся выбор аналитики, игровой прогресс, настройки и <a href="stats.html">локальная статистика партий</a>. Файл со сводкой и сохранения не отправляются в Метрику.</p>
+<h2>Что получает Яндекс с вашего согласия</h2>
+<p>Студия использует счётчик Яндекс Метрики №116287150, чтобы оценивать посещаемость, возвраты, источники переходов и сложность игр. Сервис ООО «ЯНДЕКС» использует cookie и обрабатывает данные о браузере, устройстве, IP-адресе, времени посещения и переходах между страницами. Игры передают название режима, номер этапа, события начала, прохождения, активной минуты и исход партии. Запись экрана, карта кликов и аналитика форм отключены.</p>
+<p>Подробнее в <a href="https://yandex.ru/legal/confidential/ru/" rel="noreferrer">политике конфиденциальности Яндекса</a> и <a href="https://yandex.ru/legal/metrica_termsofuse/ru/" rel="noreferrer">условиях Метрики</a>.</p>
+<h2>Как изменить выбор</h2><p>Кнопка отключения отзывает согласие на дальнейшую загрузку счётчика. Уже переданные сведения не удаляются. Чтобы удалить cookie, воспользуйтесь настройками браузера. Очистка всех данных сайта также удалит сохранения игр. Здесь счётчик не загружается.</p>
+<script>
+const key='orbit107-ym-choice-v1',statusEl=document.querySelector('#status');
+function draw(choice){
+ try{if(choice)localStorage.setItem(key,choice);
+ const enabled=localStorage.getItem(key)==='yes',blocked=navigator.doNotTrack==='1'||navigator.globalPrivacyControl;
+ statusEl.textContent=blocked?'Аналитика заблокирована настройками браузера':enabled?'Аналитика разрешена':'Аналитика выключена';
+ document.querySelector('#allow').disabled=!!blocked
+ }catch{statusEl.textContent='Хранилище недоступно. Аналитика выключена.'}
+}
+document.querySelector('#stop').onclick=()=>draw('no');document.querySelector('#allow').onclick=()=>draw('yes');draw()
+</script></body></html>
