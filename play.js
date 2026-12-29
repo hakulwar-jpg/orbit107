@@ -131,7 +131,7 @@ function next(){
 }
 function win(){
  let end=stage===3||(!stage&&level===48);
- show(end?'Маршрут завершён!':'Планета ожила!',moves+' ходов · Лучший результат — '+save.scores[key()],
+ show(end?'Маршрут завершён!':'Планета ожила!','Ходы — '+moves+' · Рекорд — '+save.scores[key()],
  [[end?'В кампанию':'Дальше →',()=>{if(ad)return;if(!stage&&level%5===0&&level!==lastAd&&ysdk&&!ad){lastAd=level;ad=true;pause();let done=()=>{if(ad){ad=false;next()}};try{ysdk.adv.showFullscreenAdv({callbacks:{onClose:done,onError:done,onOffline:done}})}catch{done()}}else next()},'primary'],['Повторить',()=>{if(!ad)init()}]])
 }
 let lastAd=0;
@@ -156,7 +156,14 @@ el('reset').onclick=()=>{if(lit!==tiles.length)init()};
 el('levels').onclick=()=>{if(lit!==tiles.length)show('Выбери орбиту','',Array.from({length:48},(_,i)=>[i+1,()=>{level=i+1;stage=0;init()},!stage&&level===i+1?'primary':save.scores['l'+(i+1)]?'done':'']),true)};
 el('today').onclick=()=>{if(lit!==tiles.length)show(day.title,day.post,[[stage?'В кампанию':'В экспедицию',()=>{stage=stage?0:1;init()},'primary'],['Назад',closeMenu]])};
 async function boot(){
- if(window.YaGames){try{ysdk=await YaGames.init();ysdk.on('game_api_pause',()=>{paused=true;pause()});ysdk.on('game_api_resume',()=>{paused=false;start()})}catch{}}
+ if(window.YaGames){try{ysdk=await YaGames.init();
+ const lang=ysdk.environment.i18n.lang;
+ const locales={ru:{title:'Планета на ладони',daily:'✧ Экспедиция дня',levels:'Уровни',undo:'Отменить',hint:'✧ Подсказка'}};
+ const chosen=Object.hasOwn(locales,lang)?lang:'ru';
+ document.documentElement.lang=chosen;
+ const ui=locales[chosen];document.title=ui.title;
+ el('today').textContent=ui.daily;for(const id of ['levels','undo','hint'])el(id).textContent=ui[id];
+ ysdk.on('game_api_pause',()=>{paused=true;pause()});ysdk.on('game_api_resume',()=>{paused=false;start()})}catch{}}
  if(!day&&location.protocol!=='file:'){try{day=await (await fetch('daily.json',{cache:'no-cache',signal:AbortSignal.timeout(3000)})).json()}catch{}}
  let date=new Date().toISOString().slice(0,10);
  day??={title:'Море света',shape:'Ветви',post:'Пройди три орбиты за минимальное число ходов.',brief:'Зажги все каналы от ядра.',seed:Math.floor(Date.now()/86400000),date};
@@ -164,3 +171,4 @@ async function boot(){
  sound();init(true);document.body.inert=false;window.onresize=resize;requestAnimationFrame(frame);ysdk?.features.LoadingAPI?.ready();ready=true;start()
 }
 boot();
+
